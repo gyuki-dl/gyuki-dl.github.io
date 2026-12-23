@@ -303,32 +303,6 @@ a {
   color: var(--white);
 }
 
-/* トップの予約ボタン2つ（ネット＝塗り、電話＝枠） */
-.hero__cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn--glass {
-  background: rgba(28, 28, 28, 0.55);
-  color: var(--white);
-  border: 1px solid rgba(237, 230, 219, 0.75);
-}
-
-@media (max-width: 619px) {
-  .hero__cta {
-    display: inline-grid;
-  }
-}
-
-@media (max-width: 350px) {
-  .hero__cta .btn {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-}
-
 .ghost-link {
   display: inline-flex;
   align-items: center;
@@ -1041,11 +1015,6 @@ a {
   background: #2B2521;
 }
 
-.band--dark .tel-block--net {
-  background: var(--accent);
-  margin-bottom: 14px;
-}
-
 .tel-block__label {
   font-size: clamp(0.78rem, 3vw, 0.88rem);
   letter-spacing: 0.1em;
@@ -1686,13 +1655,6 @@ html {
   .band__split--framed .band__split-text {
     order: 1;
     padding-bottom: 8px;
-  }
-}
-
-/* 横向きの小さいスマホ：ボタン2段が、下の切り替えの線に重ならない高さにする */
-@media (min-width: 500px) and (max-width: 619px) {
-  .hero {
-    min-height: max(540px, calc(100svh - var(--top-bar-h, 128px)));
   }
 }
 
