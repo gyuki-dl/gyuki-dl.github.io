@@ -303,6 +303,32 @@ a {
   color: var(--white);
 }
 
+/* トップの予約ボタン2つ（ネット＝塗り、電話＝枠） */
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn--glass {
+  background: rgba(28, 28, 28, 0.55);
+  color: var(--white);
+  border: 1px solid rgba(237, 230, 219, 0.75);
+}
+
+@media (max-width: 767px) {
+  .hero__cta {
+    display: inline-grid;
+  }
+}
+
+@media (max-width: 340px) {
+  .hero__cta .btn {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
 .ghost-link {
   display: inline-flex;
   align-items: center;
@@ -1013,6 +1039,15 @@ a {
 
 .band--dark .tel-block {
   background: #2B2521;
+}
+
+.band--dark .tel-block--net {
+  background: var(--accent);
+  margin-bottom: 14px;
+}
+
+.tel-block__number--net {
+  font-size: clamp(1.25rem, 5.4vw, 1.6rem);
 }
 
 .tel-block__label {
