@@ -316,13 +316,13 @@ a {
   border: 1px solid rgba(237, 230, 219, 0.75);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 619px) {
   .hero__cta {
     display: inline-grid;
   }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 350px) {
   .hero__cta .btn {
     padding-left: 16px;
     padding-right: 16px;
@@ -1046,10 +1046,6 @@ a {
   margin-bottom: 14px;
 }
 
-.tel-block__number--net {
-  font-size: clamp(1.25rem, 5.4vw, 1.6rem);
-}
-
 .tel-block__label {
   font-size: clamp(0.78rem, 3vw, 0.88rem);
   letter-spacing: 0.1em;
@@ -1690,6 +1686,13 @@ html {
   .band__split--framed .band__split-text {
     order: 1;
     padding-bottom: 8px;
+  }
+}
+
+/* 横向きの小さいスマホ：ボタン2段が、下の切り替えの線に重ならない高さにする */
+@media (min-width: 500px) and (max-width: 619px) {
+  .hero {
+    min-height: max(540px, calc(100svh - var(--top-bar-h, 128px)));
   }
 }
 
