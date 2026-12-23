@@ -303,6 +303,123 @@ a {
   color: var(--white);
 }
 
+/* トップの予約ボタン2つ（電話＝塗り、ネット＝枠） */
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn--glass {
+  background: rgba(28, 28, 28, 0.55);
+  color: var(--white);
+  border: 1px solid rgba(237, 230, 219, 0.75);
+}
+
+button.btn,
+button.tel-block {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+@media (max-width: 619px) {
+  .hero__cta {
+    display: inline-grid;
+  }
+}
+
+@media (max-width: 350px) {
+  .hero__cta .btn {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* ネット予約の準備中のお知らせ */
+.prep {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  width: min(360px, calc(100vw - 32px));
+  height: -moz-fit-content;
+  height: fit-content;
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 56px 24px 28px;
+  overflow: auto;
+  border: 0;
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.65);
+}
+
+.prep:not([open]) {
+  display: none;
+}
+
+.prep::backdrop {
+  background: transparent;
+}
+
+.prep__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.prep__title {
+  outline: none;
+  margin: 0 0 14px;
+  font-family: var(--font-mincho);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.prep__text {
+  margin: 0 0 22px;
+  font-size: 0.95rem;
+}
+
+.prep .btn {
+  width: 100%;
+}
+
+.prep__tel {
+  margin: 10px 0 0;
+  letter-spacing: 0.05em;
+}
+
+/* 横向きのスマホ：お知らせを1画面に収める */
+@media (max-height: 420px) {
+  .prep {
+    width: min(460px, calc(100vw - 32px));
+    padding: 22px 24px 18px;
+  }
+
+  .prep__title {
+    margin-bottom: 8px;
+  }
+
+  .prep__text {
+    margin-bottom: 14px;
+  }
+}
+
 .ghost-link {
   display: inline-flex;
   align-items: center;
@@ -1015,6 +1132,21 @@ a {
   background: #2B2521;
 }
 
+.tel-block--first {
+  margin-bottom: 14px;
+}
+
+button.tel-block {
+  width: 100%;
+  border-left: 0;
+  border-right: 0;
+  font-family: inherit;
+}
+
+button.tel-block .tel-block__number {
+  font-size: clamp(1.2rem, 5.4vw, 1.5rem);
+}
+
 .tel-block__label {
   font-size: clamp(0.78rem, 3vw, 0.88rem);
   letter-spacing: 0.1em;
@@ -1655,6 +1787,13 @@ html {
   .band__split--framed .band__split-text {
     order: 1;
     padding-bottom: 8px;
+  }
+}
+
+/* 横向きの小さいスマホ：ボタン2段が、下の切り替えの線に重ならない高さにする */
+@media (min-width: 500px) and (max-width: 619px) {
+  .hero {
+    min-height: max(540px, calc(100svh - var(--top-bar-h, 128px)));
   }
 }
 

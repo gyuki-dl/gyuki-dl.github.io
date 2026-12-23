@@ -93,3 +93,19 @@
     if (target) target.scrollIntoView();
   });
 })();
+
+// 「ネットで予約する」を押すと、準備中のお知らせを出す（×・外側・Escで閉じる）
+(function () {
+  var d = document.getElementById('netPrep');
+  if (!d) return;
+  function close() { if (d.close) d.close(); else d.removeAttribute('open'); }
+  document.querySelectorAll('[data-net-prep]').forEach(function (b) {
+    b.addEventListener('click', function () { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });
+  });
+  d.querySelector('.prep__close').addEventListener('click', close);
+  d.addEventListener('click', function (e) {
+    if (e.target !== d) return;
+    var r = d.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+  });
+})();
